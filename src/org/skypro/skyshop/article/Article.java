@@ -12,7 +12,7 @@ public class Article implements Searchable {
     @Override
     public String toString(){ return getName() + "\n" + getText();}
 
-    public String searchTerm(){
+    public String getSearchTerm(){
         return toString();
     }
     public String getContentType(){

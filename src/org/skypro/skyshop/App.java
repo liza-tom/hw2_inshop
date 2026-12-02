@@ -4,6 +4,7 @@ import org.skypro.skyshop.article.Article;
 import org.skypro.skyshop.article.SearchEngine;
 import org.skypro.skyshop.article.Searchable;
 import org.skypro.skyshop.basket.ProductBasket;
+import org.skypro.skyshop.exceptions.BestResultNotFound;
 import org.skypro.skyshop.product.DiscountedProduct;
 import org.skypro.skyshop.product.FixPriceProduct;
 import org.skypro.skyshop.product.Product;
@@ -11,12 +12,42 @@ import org.skypro.skyshop.product.SimpleProduct;
 
 public class App {
     public static void main(String[] args) {
-        Product bread = new SimpleProduct("Bread", 50);
-        Product milk = new SimpleProduct("Milk", 90);
-        Product cheese = new DiscountedProduct("Cheese", 300, 20);
-        Product tea = new FixPriceProduct("Tea");
-        Product apple = new DiscountedProduct("Apples", 120, 50);
-        Product coffee = new FixPriceProduct("Coffee");
+        Product bread = null;
+        Product milk = null;
+        Product cheese = null;
+        Product tea = null;
+        Product apple = null;
+        Product coffee = null;
+        try {
+            bread = new SimpleProduct("Bread", -2);
+        } catch (IllegalArgumentException illegalArgumentException){
+            System.out.println(illegalArgumentException.getMessage());
+        }
+        try {
+            milk = new SimpleProduct("   ", 90);
+        } catch (IllegalArgumentException illegalArgumentException){
+            System.out.println(illegalArgumentException.getMessage());
+        }
+        try {
+            cheese = new DiscountedProduct("Cheese", 300, 200);
+        } catch (IllegalArgumentException illegalArgumentException){
+            System.out.println(illegalArgumentException.getMessage());
+        }
+        try {
+            tea = new FixPriceProduct("Tea");
+        } catch (IllegalArgumentException illegalArgumentException){
+            System.out.println(illegalArgumentException.getMessage());
+        }
+        try {
+            apple = new DiscountedProduct("Apple", 120, 50);
+        } catch (IllegalArgumentException illegalArgumentException){
+            System.out.println(illegalArgumentException.getMessage());
+        }
+        try {
+            coffee = new FixPriceProduct("Coffee");
+        } catch (IllegalArgumentException illegalArgumentException){
+            System.out.println(illegalArgumentException.getMessage());
+        }
 
         ProductBasket basket = new ProductBasket();
 
@@ -27,32 +58,9 @@ public class App {
         basket.addProduct(tea);
         basket.addProduct(apple);
 
-        System.out.println("Add product overflow");
-        basket.addProduct(coffee);
-
         System.out.println("Print basket");
         basket.printBasket();
 
-        System.out.println("Cost of basket");
-        System.out.println(basket.getGeneralCost());
-
-        System.out.println("Search product in basket");
-        System.out.println(basket.containsProduct("Milk"));
-
-        System.out.println("Search product, that is not in basket");
-        System.out.println(basket.containsProduct("Coffee"));
-
-        System.out.println("Clean basket");
-        basket.clearBasket();
-
-        System.out.println("Print empty basket");
-        basket.printBasket();
-
-        System.out.println("Cost of empty basket");
-        System.out.println(basket.getGeneralCost());
-
-        System.out.println("Search product in empty basket");
-        System.out.println(basket.containsProduct("Bread"));
 
         SearchEngine searcher = new SearchEngine(10);
         searcher.add(bread);
@@ -93,6 +101,20 @@ public class App {
                 System.out.println(s.getStringRepresentation());
             }
         }
+
+        //exceptions
+        System.out.println("-----mostCommon------");
+        try{
+            System.out.println(searcher.mostCommon("Tea"));
+        } catch (BestResultNotFound bestResultNotFound){
+            System.out.println(bestResultNotFound.getMessage());
+        }
+        try{
+            System.out.println(searcher.mostCommon("apppple"));
+        } catch (BestResultNotFound bestResultNotFound){
+            System.out.println(bestResultNotFound.getMessage());
+        }
+
 
     }
 }

@@ -20,6 +20,9 @@ public class ProductBasket {
     public int getGeneralCost(){
         int sum = 0;
         for (int i = 0; i < count; i++) {
+            if (basket[i] == null) {
+                continue;
+            }
             sum += basket[i].getPrice();
         }
         return sum;
@@ -27,6 +30,9 @@ public class ProductBasket {
     private int getSpecialCount() {
         int special = 0;
         for (int i = 0; i < count; i++) {
+            if (basket[i] == null){
+                continue;
+            }
             if (basket[i].isSpecial()) {
                 special++;
             }
@@ -39,6 +45,9 @@ public class ProductBasket {
             return;
         }
         for (int i = 0; i < count; i++) {
+            if (basket[i] == null) {
+                continue;
+            }
             System.out.println(basket[i]);
         }
         System.out.println("Итого: " + getGeneralCost());
